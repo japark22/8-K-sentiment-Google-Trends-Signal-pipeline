@@ -2530,3 +2530,17 @@ run_time,stage,status,count,error_summary
 2026-12-02T08:10:01Z,compute_ic,success,3107,3107 aligned filings; IC + significance per horizon
 2026-12-02T08:10:02Z,trends_ic,success,51,"weekly IC -0.0062 (t -0.75) over 51 weeks, 497 tickers (99% of universe); 8 weeks on point-in-time vintages"
 2026-12-02T08:10:02Z,run_end,success,503,INCREMENTAL UPDATE
+2026-12-03T12:27:49Z,run_start,success,0,INCREMENTAL UPDATE
+2026-12-03T12:27:50Z,build_universe,success,503,"503 names, 503 CIKs resolved"
+2026-12-03T12:28:37Z,fetch_prices,success,503,"503/503 tickers, 247480 rows, 0 failed"
+2026-12-03T12:32:05Z,fetch_8k,success,3188,"3188 8-Ks since 2026-06-03, 0 tickers failed; 13 with EX-99 text, 8MB fetched"
+2026-12-03T12:32:06Z,fetch_trends_ticker,failed,0,BF-B: The request failed: Google returned a response with code 429
+2026-12-03T12:32:21Z,fetch_trends_ticker,failed,0,DELL: The request failed: Google returned a response with code 429
+2026-12-03T12:32:51Z,fetch_trends_ticker,failed,0,DLTR: The request failed: Google returned a response with code 429
+2026-12-03T12:33:51Z,fetch_trends_ticker,failed,0,DOC: The request failed: Google returned a response with code 429
+2026-12-03T12:33:51Z,fetch_trends,partial,0,stopped early: Google Trends rate-limited (429). Will resume next run.
+2026-12-03T12:33:54Z,sentiment,success,3188,3188 filings scored (full_LM=True)
+2026-12-03T12:33:54Z,trends_factor,success,26156,26156 weekly factor rows (3542 from point-in-time vintages)
+2026-12-03T12:33:56Z,compute_ic,success,3090,3090 aligned filings; IC + significance per horizon
+2026-12-03T12:33:57Z,trends_ic,success,51,"weekly IC -0.0035 (t -0.44) over 51 weeks, 496 tickers (99% of universe); 8 weeks on point-in-time vintages"
+2026-12-03T12:33:57Z,run_end,success,503,INCREMENTAL UPDATE
