@@ -2560,3 +2560,20 @@ run_time,stage,status,count,error_summary
 2026-12-04T19:02:22Z,compute_ic,success,3082,3082 aligned filings; IC + significance per horizon
 2026-12-04T19:02:24Z,trends_ic,success,51,"weekly IC -0.0051 (t -0.63) over 51 weeks, 495 tickers (98% of universe); 8 weeks on point-in-time vintages"
 2026-12-04T19:02:24Z,run_end,success,503,INCREMENTAL UPDATE
+2026-12-07T23:44:53Z,run_start,success,0,INCREMENTAL UPDATE
+2026-12-07T23:44:54Z,build_universe,success,503,"503 names, 503 CIKs resolved"
+2026-12-07T23:45:20Z,fetch_prices,success,503,"503/503 tickers, 246501 rows, 0 failed"
+2026-12-07T23:48:57Z,fetch_8k,success,3177,"3177 8-Ks since 2026-06-07, 0 tickers failed; 17 with EX-99 text, 10MB fetched"
+2026-12-07T23:50:32Z,fetch_trends_ticker,failed,0,IEX: The request failed: Google returned a response with code 429
+2026-12-07T23:50:54Z,fetch_trends_ticker,failed,0,INCY: The request failed: Google returned a response with code 429
+2026-12-07T23:58:14Z,fetch_trends_ticker,failed,0,MPC: The request failed: Google returned a response with code 429
+2026-12-07T23:58:36Z,fetch_trends_ticker,failed,0,MRK: The request failed: Google returned a response with code 429
+2026-12-08T00:00:32Z,fetch_trends_ticker,failed,0,NI: The request failed: Google returned a response with code 429
+2026-12-08T00:00:47Z,fetch_trends_ticker,failed,0,NKE: The request failed: Google returned a response with code 429
+2026-12-08T00:02:35Z,fetch_trends_ticker,failed,0,O: The request failed: Google returned a response with code 429
+2026-12-08T00:02:56Z,fetch_trends,partial,113,"113 fetched (0 new, 503 stale queued); 7 failed"
+2026-12-08T00:02:58Z,sentiment,success,3177,3177 filings scored (full_LM=True)
+2026-12-08T00:02:59Z,trends_factor,success,26156,26156 weekly factor rows (3668 from point-in-time vintages)
+2026-12-08T00:03:00Z,compute_ic,success,3057,3057 aligned filings; IC + significance per horizon
+2026-12-08T00:03:01Z,trends_ic,success,52,"weekly IC -0.0047 (t -0.58) over 52 weeks, 495 tickers (98% of universe); 9 weeks on point-in-time vintages"
+2026-12-08T00:03:01Z,run_end,success,503,INCREMENTAL UPDATE
