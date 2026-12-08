@@ -2577,3 +2577,18 @@ run_time,stage,status,count,error_summary
 2026-12-08T00:03:00Z,compute_ic,success,3057,3057 aligned filings; IC + significance per horizon
 2026-12-08T00:03:01Z,trends_ic,success,52,"weekly IC -0.0047 (t -0.58) over 52 weeks, 495 tickers (98% of universe); 9 weeks on point-in-time vintages"
 2026-12-08T00:03:01Z,run_end,success,503,INCREMENTAL UPDATE
+2026-12-08T21:52:35Z,run_start,success,0,INCREMENTAL UPDATE
+2026-12-08T21:52:36Z,build_universe,success,503,"503 names, 503 CIKs resolved"
+2026-12-08T21:53:02Z,fetch_prices,success,503,"503/503 tickers, 246996 rows, 0 failed"
+2026-12-08T21:56:32Z,fetch_8k,success,3200,"3200 8-Ks since 2026-06-08, 0 tickers failed; 18 with EX-99 text, 4MB fetched"
+2026-12-08T21:59:31Z,fetch_trends_ticker,failed,0,PLTR: The request failed: Google returned a response with code 429
+2026-12-08T21:59:46Z,fetch_trends_ticker,failed,0,PM: The request failed: Google returned a response with code 429
+2026-12-08T22:00:41Z,fetch_trends_ticker,failed,0,PPG: The request failed: Google returned a response with code 429
+2026-12-08T22:01:09Z,fetch_trends_ticker,failed,0,PSA: The request failed: Google returned a response with code 429
+2026-12-08T22:05:51Z,fetch_trends_ticker,failed,0,SWK: The request failed: Google returned a response with code 429
+2026-12-08T22:10:15Z,fetch_trends,partial,115,"115 fetched (0 new, 390 stale queued); 5 failed"
+2026-12-08T22:10:17Z,sentiment,success,3200,3200 filings scored (full_LM=True)
+2026-12-08T22:10:17Z,trends_factor,success,26156,26156 weekly factor rows (3783 from point-in-time vintages)
+2026-12-08T22:10:18Z,compute_ic,success,3077,3077 aligned filings; IC + significance per horizon
+2026-12-08T22:10:19Z,trends_ic,success,52,"weekly IC -0.0034 (t -0.43) over 52 weeks, 495 tickers (98% of universe); 9 weeks on point-in-time vintages"
+2026-12-08T22:10:19Z,run_end,success,503,INCREMENTAL UPDATE
