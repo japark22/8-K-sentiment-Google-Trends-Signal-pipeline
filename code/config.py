@@ -32,8 +32,8 @@ IC_HISTORY_CSV = RESULTS_DIR / "ic_history.csv"
 # SEC requires a descriptive User-Agent with a contact address. It is read
 # from the environment and is deliberately NOT stored in this file:
 #     export SEC_CONTACT_EMAIL="you@example.com"
-# With it unset the User-Agent still identifies the project, but setting it
-# is what SEC fair-access guidance asks for.
+# It is required in practice: SEC answers requests without a contact address
+# with HTTP 403, and run_pipeline.py stops with a message if it is unset.
 SEC_CONTACT_EMAIL = os.environ.get("SEC_CONTACT_EMAIL", "")
 SEC_USER_AGENT = f"8K-Trends-Research/1.0 ({SEC_CONTACT_EMAIL})"
 

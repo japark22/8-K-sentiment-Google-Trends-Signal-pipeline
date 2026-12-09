@@ -95,6 +95,26 @@ def last_successful_run(stage: Optional[str] = None) -> Optional[str]:
     return best
 
 
+def raw_data_on_disk() -> bool:
+    """True if any price or 8-K file exists.
+
+    This, not the run log, decides whether a run is the first one: the log is
+    tracked in git, so a fresh clone arrives with the author's history in it
+    and empty data folders.
+    """
+    return any(Path(config.PRICES_DIR).glob("*.csv")) or \
+        any(Path(config.FILINGS_DIR).glob("*.csv"))
+
+
+def failures_since(run_time: str) -> list[dict]:
+    """Rows of the run log with status `failed` written at or after `run_time`."""
+    if not config.RUN_LOG_CSV.exists():
+        return []
+    with open(config.RUN_LOG_CSV, newline="", encoding="utf-8") as f:
+        return [r for r in csv.DictReader(f)
+                if r.get("status") == "failed" and (r.get("run_time") or "") >= run_time]
+
+
 def run_log_has_real_data() -> bool:
     """First-run detection: True if run_log.csv has any data rows."""
     if not config.RUN_LOG_CSV.exists():

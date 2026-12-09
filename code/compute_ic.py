@@ -439,6 +439,15 @@ def run() -> dict:
                 if t is not None and abs(t) < NOISE_TSTAT:
                     flag = "NOISE"
 
+            results[h] = {"ic": p_raw["ic"], "n": p_raw["n"],
+                          "se": p_raw["se"], "t": p_raw["t"],
+                          "ci": (p_raw["lo"], p_raw["hi"]),
+                          "ic_excess": p_exc["ic"], "t_excess": p_exc["t"],
+                          "ic_bydate": d_raw["ic"], "t_bydate": d_raw["t"],
+                          "n_dates": d_raw["n_dates"], "flag": flag}
+            if not raw_rows:
+                continue    # zero observations: the history gets no empty row
+
             w.writerow({
                 "run_time": run_time, "signal": "8k_sentiment",
                 "horizon_days": h,
@@ -452,13 +461,6 @@ def run() -> dict:
                 "ic_bydate_tstat": _r(d_raw["t"], 3),
                 "n_dates": d_raw["n_dates"],
             })
-
-            results[h] = {"ic": p_raw["ic"], "n": p_raw["n"],
-                          "se": p_raw["se"], "t": p_raw["t"],
-                          "ci": (p_raw["lo"], p_raw["hi"]),
-                          "ic_excess": p_exc["ic"], "t_excess": p_exc["t"],
-                          "ic_bydate": d_raw["ic"], "t_bydate": d_raw["t"],
-                          "n_dates": d_raw["n_dates"], "flag": flag}
 
             # Self-check: per-date IC is invariant to subtracting a constant
             # per date, so the raw and excess per-date ICs must agree. A gap
@@ -474,9 +476,13 @@ def run() -> dict:
     _print_summary(results, bench_n, horizons)
 
     n_total = len(aligned)
-    status = "success" if n_total else "partial"
-    utils.log_run("compute_ic", status, n_total,
-                  f"{n_total} aligned filings; IC + significance per horizon")
+    if n_total:
+        utils.log_run("compute_ic", "success", n_total,
+                      f"{n_total} aligned filings; IC + significance per horizon")
+    else:
+        utils.log_run("compute_ic", "failed", 0,
+                      "insufficient data (no filing could be matched to prices); "
+                      "nothing written to ic_history.csv")
     return results
 
 

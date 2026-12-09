@@ -234,8 +234,11 @@ def run(session: requests.Session, universe: list[dict],
     _STATS["bytes"] = 0
     since = dt.date.today() - dt.timedelta(days=config.FILINGS_LOOKBACK_DAYS)
     total, failures = 0, 0
-    for row in universe:
+    for n, row in enumerate(universe, 1):
         tk, cik = row["ticker"], row.get("cik", "")
+        if n % 50 == 0:
+            print(f"  fetch_8k: {n}/{len(universe)} companies, {total} filings so far",
+                  flush=True)
         try:
             rows = fetch_ticker_8ks(session, tk, cik, since, fetch_text=fetch_text)
             if rows:

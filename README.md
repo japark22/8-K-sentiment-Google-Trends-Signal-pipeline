@@ -84,7 +84,7 @@ signals/               sentiment.csv, trends_factor.csv, aligned_returns.csv, ea
 results/               run_log.csv, ic_history.csv, trends_ic_history.csv, item and timing tables,
                        earnings_tone_ic.csv, earnings_tone_by_date.csv
 reports/               findings, Korea extension, ops self-checks, weekly reports
-tests/                 offline tests for the earnings-release study
+tests/                 offline tests: earnings-release study, failure handling of the daily run
 ```
 
 ## Run locally
@@ -92,7 +92,7 @@ tests/                 offline tests for the earnings-release study
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r code/requirements.txt
-export SEC_CONTACT_EMAIL="you@example.com"
+export SEC_CONTACT_EMAIL="you@example.com"   # required: SEC answers 403 without a contact address
 python code/run_pipeline.py              # first run backfills; later runs are incremental
 python code/run_pipeline.py --only signals   # recompute sentiment, factors and IC from data on disk
 python code/run_pipeline.py --no-trends      # skip Google Trends
@@ -100,6 +100,14 @@ python code/earnings_tone.py --max-minutes 30   # extend the earnings history, t
 python code/earnings_tone.py --no-collect       # rerun the tests on the history on disk
 python -m unittest discover -s tests            # offline tests
 ```
+
+What to expect on a first run:
+
+- **It is detected from the data folders.** With no price or 8-K files on disk the run backfills everything. The run log is tracked in git, so it says nothing about your machine.
+- **It takes a while.** About 3,200 8-Ks at no more than 2.5 requests a second is 20 minutes or more, and Google Trends allows roughly one name every 6 seconds until it rate-limits. `--no-trends` skips the slowest part, and `--only prices` or `--only signals` runs single stages without SEC.
+- **Yahoo may refuse you.** Prices come through `yfinance`, and Yahoo rate-limits by address. A refusal is logged as `source refused the request (rate limited)`, never as missing data, and the price stage stops after two refused batches so the next run can resume.
+- **The run says when it failed.** Failures of the current run are listed under Self-checks and the last line reads `Finished WITH FAILURES`. Nothing is appended to `results/ic_history.csv` when there were no observations.
+- **Your working tree will change.** A run appends to `results/run_log.csv` and rewrites files under `signals/` and `results/`, all tracked here because the scheduled job commits them. Try it on a branch or `git stash` afterwards.
 
 For the full lexicon, place the Loughran-McDonald Master Dictionary at `data/lm_master_dictionary.csv` (free for academic use from [SRAF](https://sraf.nd.edu/loughranmcdonald-master-dictionary/)). Without it a small placeholder list is used and labelled as such. `code/run_auto.sh` and `schedule/` hold the earlier macOS launchd setup, kept for running on a local machine instead.
 
