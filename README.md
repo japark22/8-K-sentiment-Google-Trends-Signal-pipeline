@@ -13,7 +13,7 @@ Public data only (SEC EDGAR, Yahoo Finance prices, Google Trends). The pipeline 
 
 **What makes the test honest**
 
-1. **Timing.** Every 8-K is anchored to its EDGAR `acceptanceDateTime`, not its filing date. The forward return starts at the first close strictly after that moment, never at a price set before the news was public. A Trends value enters only once its week has closed.
+1. **Timing.** Every 8-K is anchored to its EDGAR `acceptanceDateTime`, not its filing date. The forward return starts at the first close strictly after that moment, never at a price set before the news was public. EDGAR reports that timestamp in UTC; the daily study uses its calendar date, which is never earlier than the New York date, so it can enter late and never early. A Trends value enters only once its week has closed.
 2. **Statistics.** Pooling filings with SE = 1/√(n−1) treats filings that share a date as independent. On this data it once reported t = +2.19 where the correct by-date estimator gave t = +0.50. Every headline number below is a by-date (Fama-MacBeth) IC.
 3. **Power, stated up front.** With about 120 entry dates the sample can resolve |IC| above roughly 0.045. Tone effects reported in the literature are 0.01–0.03. A null here is "too small to see", not "zero", and the report says so ([`reports/findings_8k_sentiment.md`](reports/findings_8k_sentiment.md)).
 4. **Revisions in Google Trends.** Google rescales a series on every request. From now on each refresh logs a dated vintage, and the factor prefers the value as it looked on that date. History older than the vintage log is labelled as revision-prone.
@@ -33,6 +33,8 @@ Signal B, Trends week-over-week change vs 5-day excess return: weekly IC **+0.01
 
 **Reading.** Both signals are positive and small, and neither is statistically distinguishable from zero. That is consistent with the literature's effect sizes and with the sample's stated resolution. Breaking results down by 8-K item, with a Bonferroni threshold of |t| > 2.99 across 18 tests, found nothing ([`results/ic_by_item_full.txt`](results/ic_by_item_full.txt)). The intraday timing decomposition shows no tradable drift that the close-to-close numbers miss ([`results/timing_decomposition.txt`](results/timing_decomposition.txt)).
 
+**Next test, pre-registered: earnings releases on the long history.** A six-month window cannot resolve an effect of the size the literature reports, and re-running it never will, because the window slides and the sample does not grow. [`code/earnings_history.py`](code/earnings_history.py) therefore keeps an append-only history of every Item 2.02 8-K since 2019, and [`code/earnings_tone.py`](code/earnings_tone.py) tests tone and tone surprise (tone minus the company's own recent average) against the return from the first open after the release. The signals, the entry rule, the estimator, the six tests, the Bonferroni threshold of |t| ≥ 2.64 and the decision rule were committed before any of that history was collected. The report is regenerated every Saturday and is labelled interim until the backfill covers 95% of the universe ([`reports/findings_earnings_tone.md`](reports/findings_earnings_tone.md)).
+
 **Extension, Korea.** Applying the same design to 259,541 DART disclosure titles gives a small positive market-adjusted IC that rises with horizon (0.017 at 1 day to 0.034 at 5 days) and is positive in both years ([`reports/apac_kr_phase1.md`](reports/apac_kr_phase1.md)).
 
 ---
@@ -46,6 +48,8 @@ GitHub Actions, weekdays 10:05 UTC (.github/workflows/pipeline.yml)
   ->  sentiment  ->  trends factor  ->  IC (Signal A)  ->  IC (Signal B)
   ->  commit signals/ results/ data/trends_vintages/  ->  fail the job (e-mail) if a core stage failed
 ```
+
+The earnings-release study runs separately on Saturdays (`.github/workflows/earnings.yml`): it extends the Item 2.02 history within a time budget, refetches long prices, reruns the tests and rewrites its report. It shares the daily job's concurrency group, so the two never write the run log at once.
 
 Every stage appends to [`results/run_log.csv`](results/run_log.csv) (`success` / `partial` / `failed`). Requests retry with exponential backoff, and a blocked source saves partial results so the next run resumes. Bulk raw data (prices, 8-K texts, Trends series) is not tracked in git. It persists between runs in the Actions cache, and a cache miss only means refetching.
 
@@ -68,15 +72,19 @@ code/
   compute_ic.py        Signal A evaluation: pooled, excess and by-date IC
   compute_trends_ic.py Signal B evaluation: weekly cross-sectional IC
   ic_by_item.py, decompose_timing.py   follow-up analyses
+  earnings_history.py  append-only history of Item 2.02 8-Ks since 2019 (paged EDGAR listing)
+  earnings_tone.py     pre-registered test of earnings-release tone and tone surprise
   fetch_dart_kr.py, fetch_kr_prices.py, signal_kr.py, eval_kr.py   Korea extension
   probes/              the two one-off probes behind the exhibit-parsing decision
 data/
   universe.csv         ticker, company, CIK
   trends_vintages/     dated Trends values (point-in-time record, tracked)
   sample/              small format examples of the untracked raw stores
-signals/               sentiment.csv, trends_factor.csv, aligned_returns.csv
-results/               run_log.csv, ic_history.csv, trends_ic_history.csv, item and timing tables
+signals/               sentiment.csv, trends_factor.csv, aligned_returns.csv, earnings_*.csv
+results/               run_log.csv, ic_history.csv, trends_ic_history.csv, item and timing tables,
+                       earnings_tone_ic.csv, earnings_tone_by_date.csv
 reports/               findings, Korea extension, ops self-checks, weekly reports
+tests/                 offline tests for the earnings-release study
 ```
 
 ## Run locally
@@ -88,6 +96,9 @@ export SEC_CONTACT_EMAIL="you@example.com"
 python code/run_pipeline.py              # first run backfills; later runs are incremental
 python code/run_pipeline.py --only signals   # recompute sentiment, factors and IC from data on disk
 python code/run_pipeline.py --no-trends      # skip Google Trends
+python code/earnings_tone.py --max-minutes 30   # extend the earnings history, then test
+python code/earnings_tone.py --no-collect       # rerun the tests on the history on disk
+python -m unittest discover -s tests            # offline tests
 ```
 
 For the full lexicon, place the Loughran-McDonald Master Dictionary at `data/lm_master_dictionary.csv` (free for academic use from [SRAF](https://sraf.nd.edu/loughranmcdonald-master-dictionary/)). Without it a small placeholder list is used and labelled as such. `code/run_auto.sh` and `schedule/` hold the earlier macOS launchd setup, kept for running on a local machine instead.
@@ -95,7 +106,7 @@ For the full lexicon, place the Loughran-McDonald Master Dictionary at `data/lm_
 ## Limitations
 
 - **Survivorship.** The universe is current S&P 500 membership, applied backwards.
-- **Short history.** Six months of 8-Ks and a twelve-month Trends window. The power statement above is the binding constraint.
+- **Short history.** Six months of 8-Ks and a twelve-month Trends window in the daily study. The power statement above is the binding constraint there; the earnings-release history exists to lift it for one filing type.
 - **Crude market adjustment.** It subtracts an equal-weighted market return. It is not a risk model.
 - **Revision-prone Trends history.** Trends history before the vintage log began uses revised values.
 

@@ -71,6 +71,40 @@ is disclosed rather than hidden. Google Trends values are relative and
 re-scaled over time; the baseline sentiment lexicon is intentionally simple
 until the full LM dictionary is supplied.
 
+## Earnings-release study (long history)
+
+The daily study keeps a rolling six-month window, so its sample never grows.
+`code/earnings_history.py` keeps a second, append-only record: every Item 2.02
+8-K filed since 2019-01-01 by the companies in `data/universe.csv`.
+
+- **Listing.** `filings.recent` in the SEC submissions JSON holds only the
+  newest filings of a company. Older ones are read from the pages listed under
+  `filings.files`, and only the pages whose date range is still needed.
+- **Scoring.** Each filing's complete submission is streamed once, cut at the
+  first XBRL or graphic marker, scored in memory with the full LM lexicon and
+  discarded. `signals/earnings_tone.csv` stores word counts and tone, not text.
+  The collector refuses to run on the placeholder lexicon.
+- **Time zone.** `acceptanceDateTime` is UTC (checked against EDGAR's filing
+  index pages in summer and winter). It is stored as `accepted_utc` and
+  converted to New York time for the entry rule.
+- **Entry.** Accepted before 09:00 New York on a trading day: that day's open.
+  Anything else: the next trading day's open. A release accepted during the
+  session never takes that day's close, because on an early-close day the
+  close can predate it.
+- **Test.** `code/earnings_tone.py` holds the pre-registration in its
+  docstring: two signals (tone, tone surprise), three horizons, by-date rank
+  IC over dates with at least eight releases, the larger of the plain and
+  Newey-West standard errors, Bonferroni across six tests, and no verdict
+  until at least 60 dates qualify and 95% of the universe is backfilled.
+- **Resuming.** The collector works within a time budget, marks a company
+  complete only after a clean pass, and stops after ten consecutive request
+  failures. Progress is in `signals/earnings_backfill.csv`.
+- **Survivorship, again.** The same current-membership universe is applied to
+  eight years here, so the bias is larger than in the six-month study:
+  companies that left the index are missing, and late joiners are included
+  for years in which they were smaller. The test is a within-date rank
+  correlation among the survivors; it is not corrected, only disclosed.
+
 ## Run state & resumability
 
 `code/run_pipeline.py` detects state from `results/run_log.csv`:

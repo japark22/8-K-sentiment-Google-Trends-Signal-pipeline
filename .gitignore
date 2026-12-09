@@ -19,6 +19,7 @@ env/
 /data/prices/
 /data/filings_8k/
 /data/trends/
+/data/prices_long/
 
 # Runtime logs (verbose; the audit trail lives in run_log.csv)
 results/*.log

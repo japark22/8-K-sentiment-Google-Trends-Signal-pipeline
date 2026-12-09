@@ -189,7 +189,8 @@ def fetch_ticker_8ks(session: requests.Session, ticker: str, cik: str,
             "accession": acc,
             "form": form,
             "filing_date": dates[i],
-            # EDGAR accepted timestamp (Eastern). The anchor for point-in-time.
+            # EDGAR accepted timestamp, in UTC as the submissions JSON gives
+            # it. The anchor for point-in-time.
             "accepted_datetime": accepted[i] if i < len(accepted) else "",
             # e.g. "2.02,9.01". Empty for older filings that predate the field.
             "items": items_col[i] if i < len(items_col) else "",

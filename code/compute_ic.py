@@ -2,7 +2,11 @@
 Evaluate Signal A (8-K sentiment) with strict POINT-IN-TIME discipline.
 
 For each 8-K:
-  1. Parse EDGAR accepted_datetime (Eastern time).
+  1. Parse EDGAR accepted_datetime. The submissions JSON gives it in UTC,
+     and only its calendar date is used here. A UTC date is never earlier
+     than the New York date, so the rule below can enter a day late for a
+     filing accepted in the New York evening and never a day early.
+     earnings_tone.py converts to New York time and uses the time of day.
   2. Determine the FIRST tradable moment strictly AFTER acceptance:
        - We anchor entry to the first price bar with date > acceptance date,
          and measure the h-day forward return from that bar's close. We never
