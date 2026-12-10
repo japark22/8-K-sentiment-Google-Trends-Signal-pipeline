@@ -119,3 +119,5 @@ For the full lexicon, place the Loughran-McDonald Master Dictionary at `data/lm_
 - **Revision-prone Trends history.** Trends history before the vintage log began uses revised values.
 
 See [`PIPELINE_NOTES.md`](PIPELINE_NOTES.md) for methodology details.
+
+MIT licence ([`LICENSE`](LICENSE)). The Loughran-McDonald dictionary is not part of this repository and keeps its own terms.
