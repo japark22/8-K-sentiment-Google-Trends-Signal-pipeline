@@ -2595,3 +2595,21 @@ run_time,stage,status,count,error_summary
 2026-12-09T09:40:11Z,earnings_history,success,16275,"16275 new Item 2.02 filings scored, 0 request failures, 503/503 tickers complete since 2019-01-01"
 2026-12-09T09:40:56Z,earnings_prices,success,503,"503/503 tickers since 2018-12-02, 0 failed"
 2026-12-09T09:40:59Z,earnings_tone,success,15776,"15776 events, coverage 503/503; primary tone_surprise vs fwd_5d: IC +0.0161 t +1.46 dates 509 -> null"
+2026-12-10T00:45:43Z,run_start,success,0,INCREMENTAL UPDATE
+2026-12-10T00:45:44Z,build_universe,success,503,"503 names, 503 CIKs resolved"
+2026-12-10T00:46:27Z,fetch_prices,success,503,"503/503 tickers, 247000 rows, 0 failed"
+2026-12-10T00:50:00Z,fetch_8k,success,3175,"3175 8-Ks since 2026-06-10, 0 tickers failed; 9 with EX-99 text, 4MB fetched"
+2026-12-10T00:50:39Z,fetch_trends_ticker,failed,0,URI: The request failed: Google returned a response with code 429
+2026-12-10T00:53:05Z,fetch_trends_ticker,failed,0,WELL: The request failed: Google returned a response with code 429
+2026-12-10T00:56:23Z,fetch_trends_ticker,failed,0,AEE: The request failed: Google returned a response with code 429
+2026-12-10T01:00:32Z,fetch_trends_ticker,failed,0,AZO: The request failed: Google returned a response with code 429
+2026-12-10T01:00:47Z,fetch_trends_ticker,failed,0,BA: The request failed: Google returned a response with code 429
+2026-12-10T01:01:18Z,fetch_trends_ticker,failed,0,BAC: The request failed: Google returned a response with code 429
+2026-12-10T01:02:31Z,fetch_trends_ticker,failed,0,BBY: The request failed: Google returned a response with code 429
+2026-12-10T01:03:05Z,fetch_trends_ticker,failed,0,BIIB: The request failed: Google returned a response with code 429
+2026-12-10T01:04:48Z,fetch_trends,partial,112,"112 fetched (0 new, 275 stale queued); 8 failed"
+2026-12-10T01:04:52Z,sentiment,success,3175,3175 filings scored (full_LM=True)
+2026-12-10T01:04:52Z,trends_factor,success,26156,26156 weekly factor rows (3895 from point-in-time vintages)
+2026-12-10T01:04:54Z,compute_ic,success,3066,3066 aligned filings; IC + significance per horizon
+2026-12-10T01:04:56Z,trends_ic,success,51,"weekly IC -0.0019 (t -0.25) over 51 weeks, 495 tickers (98% of universe); 9 weeks on point-in-time vintages"
+2026-12-10T01:04:56Z,run_end,success,503,INCREMENTAL UPDATE
