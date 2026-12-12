@@ -1,14 +1,14 @@
 # Earnings-release tone: a pre-registered test on the long history
 
-Generated 2026-12-09T09:40:59Z by `code/earnings_tone.py`. Every number below is read from `results/earnings_tone_ic.csv`, `signals/earnings_events.csv` or `signals/earnings_tone.csv`. The design, thresholds and decision rule were written into the module docstring before any of this history was collected.
+Generated 2026-12-12T22:24:23Z by `code/earnings_tone.py`. Every number below is read from `results/earnings_tone_ic.csv`, `signals/earnings_events.csv` or `signals/earnings_tone.csv`. The design, thresholds and decision rule were written into the module docstring before any of this history was collected.
 
 ## Sample
 
-- History: 16,275 Item 2.02 filings on file, 16,275 with scorable text, filed 2019-01-02 to 2026-12-08.
+- History: 16,279 Item 2.02 filings on file, 16,279 with scorable text, filed 2019-01-02 to 2026-12-10.
 - Backfill: complete for 503 of 503 companies (100%).
-- Releases usable as events: 15,989; with an entry bar and prices: 15,776, entry dates 2019-01-02 to 2026-12-08.
-- Entry at the same day's open (accepted before 09:00 New York): 8,124 (51%); at the next open: 7,652.
-- Releases with a tone surprise (at least 2 earlier releases on file): 14,797.
+- Releases usable as events: 15,993; with an entry bar and prices: 15,784, entry dates 2019-01-02 to 2026-12-11.
+- Entry at the same day's open (accepted before 09:00 New York): 8,125 (51%); at the next open: 7,659.
+- Releases with a tone surprise (at least 2 earlier releases on file): 14,805.
 
 ## The six pre-registered tests
 
@@ -35,9 +35,9 @@ The gap is the previous close to the entry open, for releases accepted after tha
 
 | signal | return | mean IC | t | t (plain) | t (NW) | dates | releases | tercile spread, bp | spread t | verdict |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|---|
-| tone | gap | +0.0151 | +1.34 | +1.34 | +1.34 | 526 | 12,029 | +30.1 | +2.07 | diagnostic |
-| tone_surprise | gap | +0.0645 | +5.49 | +5.49 | +5.50 | 491 | 11,297 | +50.9 | +3.23 | diagnostic |
-| gap | fwd_5d | +0.0245 | +1.99 | +1.99 | +2.10 | 526 | 12,029 | +22.7 | +1.29 | diagnostic |
+| tone | gap | +0.0152 | +1.34 | +1.34 | +1.34 | 526 | 12,029 | +30.1 | +2.07 | diagnostic |
+| tone_surprise | gap | +0.0645 | +5.49 | +5.49 | +5.49 | 491 | 11,297 | +50.9 | +3.23 | diagnostic |
+| gap | fwd_5d | +0.0245 | +1.99 | +1.99 | +2.11 | 526 | 12,029 | +22.7 | +1.29 | diagnostic |
 
 ## Sub-samples
 
