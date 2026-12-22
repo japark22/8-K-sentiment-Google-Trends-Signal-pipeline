@@ -2710,3 +2710,15 @@ run_time,stage,status,count,error_summary
 2026-12-21T20:03:00Z,compute_ic,success,3059,3059 aligned filings; IC + significance per horizon
 2026-12-21T20:03:01Z,trends_ic,success,50,"weekly IC -0.0053 (t -0.71) over 50 weeks, 495 tickers (98% of universe); 10 weeks on point-in-time vintages"
 2026-12-21T20:03:01Z,run_end,success,503,INCREMENTAL UPDATE
+2026-12-22T17:29:06Z,run_start,success,0,INCREMENTAL UPDATE
+2026-12-22T17:29:07Z,build_universe,success,503,"503 names, 503 CIKs resolved"
+2026-12-22T17:29:39Z,fetch_prices,success,503,"503/503 tickers, 247036 rows, 0 failed"
+2026-12-22T17:33:08Z,fetch_8k,success,3163,"3163 8-Ks since 2026-06-22, 0 tickers failed; 5 with EX-99 text, 4MB fetched"
+2026-12-22T17:33:09Z,fetch_trends_ticker,partial,0,BF-B: insufficient data
+2026-12-22T17:33:09Z,fetch_trends_ticker,partial,0,BXP: insufficient data
+2026-12-22T17:45:43Z,fetch_trends,success,118,"118 fetched (0 new, 385 stale queued); 0 failed"
+2026-12-22T17:45:45Z,sentiment,success,3163,3163 filings scored (full_LM=True)
+2026-12-22T17:45:45Z,trends_factor,success,26156,26156 weekly factor rows (4795 from point-in-time vintages)
+2026-12-22T17:45:46Z,compute_ic,success,3076,3076 aligned filings; IC + significance per horizon
+2026-12-22T17:45:48Z,trends_ic,success,51,"weekly IC -0.0029 (t -0.40) over 51 weeks, 495 tickers (98% of universe); 11 weeks on point-in-time vintages"
+2026-12-22T17:45:48Z,run_end,success,503,INCREMENTAL UPDATE
