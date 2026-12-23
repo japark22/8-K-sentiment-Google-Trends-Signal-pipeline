@@ -2722,3 +2722,21 @@ run_time,stage,status,count,error_summary
 2026-12-22T17:45:46Z,compute_ic,success,3076,3076 aligned filings; IC + significance per horizon
 2026-12-22T17:45:48Z,trends_ic,success,51,"weekly IC -0.0029 (t -0.40) over 51 weeks, 495 tickers (98% of universe); 11 weeks on point-in-time vintages"
 2026-12-22T17:45:48Z,run_end,success,503,INCREMENTAL UPDATE
+2026-12-23T17:10:08Z,run_start,success,0,INCREMENTAL UPDATE
+2026-12-23T17:10:08Z,build_universe,success,503,"503 names, 503 CIKs resolved"
+2026-12-23T17:10:54Z,fetch_prices,success,503,"503/503 tickers, 247037 rows, 0 failed"
+2026-12-23T17:14:22Z,fetch_8k,success,3149,"3149 8-Ks since 2026-06-23, 0 tickers failed; 8 with EX-99 text, 2MB fetched"
+2026-12-23T17:14:23Z,fetch_trends_ticker,partial,0,BF-B: insufficient data
+2026-12-23T17:14:23Z,fetch_trends_ticker,partial,0,BXP: insufficient data
+2026-12-23T17:16:07Z,fetch_trends_ticker,failed,0,IT: The request failed: Google returned a response with code 429
+2026-12-23T17:17:48Z,fetch_trends_ticker,failed,0,KIM: The request failed: Google returned a response with code 429
+2026-12-23T17:19:09Z,fetch_trends_ticker,failed,0,LH: The request failed: Google returned a response with code 429
+2026-12-23T17:20:24Z,fetch_trends_ticker,failed,0,LULU: The request failed: Google returned a response with code 429
+2026-12-23T17:21:25Z,fetch_trends_ticker,failed,0,MAS: The request failed: Google returned a response with code 429
+2026-12-23T17:23:58Z,fetch_trends_ticker,failed,0,MS: The request failed: Google returned a response with code 429
+2026-12-23T17:28:10Z,fetch_trends,partial,112,"112 fetched (0 new, 267 stale queued); 6 failed"
+2026-12-23T17:28:12Z,sentiment,success,3149,3149 filings scored (full_LM=True)
+2026-12-23T17:28:12Z,trends_factor,success,26156,26156 weekly factor rows (4907 from point-in-time vintages)
+2026-12-23T17:28:13Z,compute_ic,success,3052,3052 aligned filings; IC + significance per horizon
+2026-12-23T17:28:15Z,trends_ic,success,51,"weekly IC -0.0038 (t -0.52) over 51 weeks, 495 tickers (98% of universe); 11 weeks on point-in-time vintages"
+2026-12-23T17:28:15Z,run_end,success,503,INCREMENTAL UPDATE
