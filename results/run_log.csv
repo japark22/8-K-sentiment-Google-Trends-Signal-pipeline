@@ -2763,3 +2763,6 @@ run_time,stage,status,count,error_summary
 2026-12-25T17:18:33Z,compute_ic,success,3040,3040 aligned filings; IC + significance per horizon
 2026-12-25T17:18:35Z,trends_ic,success,50,"weekly IC -0.0067 (t -0.97) over 50 weeks, 495 tickers (98% of universe); 11 weeks on point-in-time vintages"
 2026-12-25T17:18:35Z,run_end,success,503,INCREMENTAL UPDATE
+2026-12-26T13:19:50Z,earnings_history,success,2,"2 new Item 2.02 filings scored, 0 request failures, 503/503 tickers complete since 2019-01-01"
+2026-12-26T13:21:06Z,earnings_prices,success,503,"503/503 tickers since 2018-12-02, 0 failed"
+2026-12-26T13:21:10Z,earnings_tone,success,15798,"15798 events, coverage 503/503; primary tone_surprise vs fwd_5d: IC +0.0161 t +1.46 dates 509 -> null"
