@@ -2792,3 +2792,15 @@ run_time,stage,status,count,error_summary
 2026-12-29T18:09:09Z,compute_ic,success,3009,3009 aligned filings; IC + significance per horizon
 2026-12-29T18:09:10Z,trends_ic,success,51,"weekly IC -0.0052 (t -0.74) over 51 weeks, 495 tickers (98% of universe); 12 weeks on point-in-time vintages"
 2026-12-29T18:09:10Z,run_end,success,503,INCREMENTAL UPDATE
+2026-12-30T17:34:21Z,run_start,success,0,INCREMENTAL UPDATE
+2026-12-30T17:34:22Z,build_universe,success,503,"503 names, 503 CIKs resolved"
+2026-12-30T17:34:57Z,fetch_prices,success,503,"503/503 tickers, 247547 rows, 0 failed"
+2026-12-30T17:38:20Z,fetch_8k,success,3061,"3061 8-Ks since 2026-06-30, 0 tickers failed; 2 with EX-99 text, 1MB fetched"
+2026-12-30T17:38:21Z,fetch_trends_ticker,partial,0,BF-B: insufficient data
+2026-12-30T17:41:04Z,fetch_trends_ticker,failed,0,JKHY: The request failed: Google returned a response with code 429
+2026-12-30T17:50:55Z,fetch_trends,partial,118,"118 fetched (0 new, 269 stale queued); 1 failed"
+2026-12-30T17:50:57Z,sentiment,success,3061,3061 filings scored (full_LM=True)
+2026-12-30T17:50:58Z,trends_factor,success,26156,26156 weekly factor rows (5413 from point-in-time vintages)
+2026-12-30T17:50:59Z,compute_ic,success,2991,2991 aligned filings; IC + significance per horizon
+2026-12-30T17:51:01Z,trends_ic,success,51,"weekly IC -0.0038 (t -0.50) over 51 weeks, 495 tickers (98% of universe); 12 weeks on point-in-time vintages"
+2026-12-30T17:51:01Z,run_end,success,503,INCREMENTAL UPDATE
